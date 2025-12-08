@@ -1,32 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Library</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
-    <button id="new-book-btn">New Book</button>
+  <main class="container">
+    <header>
+      <h1>My Library</h1>
+      <div class="controls">
+        <button id="new-book-btn" class="btn">+ New Book</button>
+      </div>
+    </header>
 
-<form id="book-form" style="display: none;">
-  <h3>Add a New Book</h3>
+    <!-- Simple form (hidden by default) -->
+    <form id="book-form" class="book-form" style="display: none;">
+      <h2>Add a New Book</h2>
 
-  <input type="text" id="title" placeholder="Title" required>
-  <input type="text" id="author" placeholder="Author" required>
-  <input type="number" id="pages" placeholder="Pages" required>
+      <label>
+        Title
+        <input type="text" id="title" required />
+      </label>
 
-  <label>
-    <input type="checkbox" id="isRead"> Already read?
-  </label>
+      <label>
+        Author
+        <input type="text" id="author" required />
+      </label>
 
-  <button type="submit">Add Book</button>
-</form>
+      <label>
+        Pages
+        <input type="number" id="pages" min="1" required />
+      </label>
 
-<div id="library-container"></div>
+      <label class="checkbox-label">
+        <input type="checkbox" id="isRead" />
+        Already read?
+      </label>
 
-    
-    <script src="script.js"></script>
+      <div class="form-actions">
+        <button type="submit" class="btn">Add Book</button>
+        <button type="button" id="cancel-btn" class="btn link">Cancel</button>
+      </div>
+    </form>
+
+    <!-- Container where book cards will be injected -->
+    <section id="library-container" class="library-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
